@@ -10,7 +10,7 @@
  * option any later version.  See doc/license.txt for details.
  */
 
-/* #define ENABLE_KDEBUG */
+//#define ENABLE_KDEBUG 
 
 #include "emutos.h"
 #include "acsi.h"
@@ -146,11 +146,11 @@ LONG acsi_rw(WORD rw, LONG sector, WORD count, UBYTE *buf, WORD dev)
      * located in ST-RAM.  if it isn't, we use an intermediate buffer:
      * the FRB (if available) or dskbufp.
      */
-#ifndef SUSKA
+//#ifndef SUSKA
     if (IS_ODD_POINTER(buf) || !IS_STRAM_POINTER(buf)) {
-#else
-    if (IS_ODD_POINTER(buf) && (cookie_mch == MCH_FALCON)){
-#endif
+//#else
+//    if (IS_ODD_POINTER(buf) && (cookie_mch == MCH_FALCON)){
+//#endif
 #if CONF_WITH_FRB
         tmp_buf = get_frb_cookie();
         if (maxsecs_per_io > FRB_SECS)
